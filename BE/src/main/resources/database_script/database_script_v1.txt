@@ -1,0 +1,66 @@
+CREATE DATABASE demo_project;
+
+USE demo_project;
+
+CREATE TABLE roles (
+    id BIGINT IDENTITY(1, 1) PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+CREATE TABLE categories (
+    id BIGINT IDENTITY(1, 1) PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+CREATE TABLE users (
+    id BIGINT IDENTITY(1, 1) PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(255),
+    email VARCHAR(100),
+    phone_number VARCHAR(20)
+);
+
+CREATE TABLE discounts (
+    id BIGINT IDENTITY(1, 1) PRIMARY KEY,
+    code VARCHAR(20),
+    percent_discount DECIMAL(18, 2)
+);
+
+-- Thêm roles
+INSERT INTO roles (name) VALUES
+('Admin'),
+('User'),
+('Manager'),
+('Staff'),
+('Guest');
+
+-- update lại cho tole viết in hoa
+UPDATE roles SET name = 'ADMIN' WHERE name = 'Admin';
+UPDATE roles SET name = 'USER' WHERE name = 'User';
+UPDATE roles SET name = 'MANAGER' WHERE name = 'Manager';
+UPDATE roles SET name = 'STAFF' WHERE name = 'Staff';
+UPDATE roles SET name = 'GUEST' WHERE name = 'Guest';
+
+-- Thêm categories
+INSERT INTO categories (name) VALUES
+('Horror'),
+('Indie'),
+('Action'),
+('Racing'),
+('Simulator');
+
+-- Thêm users
+INSERT INTO users (username, password, email, phone_number) VALUES
+('admin', '123', 'builephong1508@gmail.com', '0904156857'),
+('user', '123', 'builehoangmann01@gmail.com', '0898066250'),
+('manager', '123', 'builehoangmann01@gmail.com', '0898066250'),
+('staff', '123', 'builehoangmann01@gmail.com', '0898066250'),
+('guest', '123', 'builehoangmann01@gmail.com', '0898066250');
+
+-- Thêm discounts
+INSERT INTO discounts (code, percent_discount) VALUES
+('SALE10', 10.00),
+('WELCOME15', 15.00),
+('BLACKFRIDAY', 50.00),
+('NEWYEAR20', 20.00),
+('FREESHIP', 5.00);

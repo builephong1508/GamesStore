@@ -1,0 +1,119 @@
+// dán cái đống của nợ này lên web https://dbdiagram.io/ để có bảng database tàm tạm
+Table users {
+  id bigint [pk, increment]
+  username varchar [not null, unique]
+  email varchar [not null, unique]
+}
+
+Table roles {
+  id bigint [pk, increment]
+  name varchar [not null, unique]
+}
+
+Table user_roles {
+  user_id bigint [ref: > users.id]
+  role_id bigint [ref: > roles.id]
+}
+
+Table addresses {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  address_line varchar
+}
+
+Table categories {
+  id bigint [pk, increment]
+  name varchar
+}
+
+Table products {
+  id bigint [pk, increment]
+  category_id bigint [ref: > categories.id]
+  name varchar
+  price decimal
+}
+
+Table product_images {
+  id bigint [pk, increment]
+  product_id bigint [ref: > products.id]
+  url varchar
+}
+
+Table inventory {
+  product_id bigint [pk, increment, ref: > products.id]
+  quantity int
+}
+
+Table carts {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+}
+
+Table cart_items {
+  cart_id bigint [ref: > carts.id]
+  product_id bigint [ref: > products.id]
+  quantity int
+}
+
+Table orders {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  total_amount decimal
+  status varchar
+}
+
+Table order_details {
+  order_id bigint [ref: > orders.id]
+  product_id bigint [ref: > products.id]
+  quantity int
+  price decimal
+}
+
+Table payments {
+  id bigint [pk, increment]
+  order_id bigint [ref: > orders.id]
+  amount decimal
+  method varchar
+  status varchar
+}
+
+Table shipments {
+  id bigint [pk, increment]
+  order_id bigint [ref: > orders.id]
+  tracking_number varchar
+  status varchar
+}
+
+Table reviews {
+  id bigint [pk, increment]
+  product_id bigint [ref: > products.id]
+  user_id bigint [ref: > users.id]
+  rating int
+}
+
+Table wishlists {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+}
+
+Table wishlist_items {
+  wishlist_id bigint [ref: > wishlists.id]
+  product_id bigint [ref: > products.id]
+}
+
+Table discounts {
+  id bigint [pk, increment]
+  code varchar
+  percent decimal
+}
+
+Table order_discounts {
+  order_id bigint [ref: > orders.id]
+  discount_id bigint [ref: > discounts.id]
+}
+
+Table log_activities {
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  action varchar
+}
